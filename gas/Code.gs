@@ -1,6 +1,6 @@
 /**
  * Muse 兌換碼大隊接力站 / Muse Code Relay Station - Google Apps Script 後端 API
- * Version: v1.3.11
+ * Version: v1.3.12
  *
  * 雲端試算表會自動建立並維護四個工作表（同一個試算表內四個分頁）：
  * 1. Codes    ：存放所有 6 碼兌換碼、剩餘次數、狀態、優先權、回報次數與訪客當地時區時間
@@ -14,7 +14,7 @@
  * 3. 點右上角「部署」>「管理部署作業」> 點編輯圖示 > 版本選「建立新版本」> 點「部署」。
  */
 
-const APP_VERSION = 'v1.3.11';
+const APP_VERSION = 'v1.3.12';
 const CODES_SHEET_NAME = 'Codes';
 const STATS_SHEET_NAME = 'Stats';
 const FAQ_SHEET_NAME = 'FAQ';

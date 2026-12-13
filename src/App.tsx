@@ -114,7 +114,7 @@ export default function App() {
 
   const t = TRANSLATIONS[lang];
 
-  // 首次造訪自動顯示功能導覽（僅出現一次，完成或略過後不再打擾）
+  // 首次造訪自動顯示功能導覽（顯示當下即寫入本機紀錄，即使中途重新整理或關閉分頁也不會再重複出現）
   useEffect(() => {
     try {
       if (window.localStorage.getItem(ONBOARDING_TOUR_STORAGE_KEY) === "1") {
@@ -124,6 +124,11 @@ export default function App() {
       return;
     }
     const timer = window.setTimeout(() => {
+      try {
+        window.localStorage.setItem(ONBOARDING_TOUR_STORAGE_KEY, "1");
+      } catch {
+        // ignore storage errors
+      }
       setShowTour(true);
     }, 450);
     return () => window.clearTimeout(timer);
