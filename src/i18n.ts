@@ -103,7 +103,7 @@ export const TRANSLATIONS = {
     },
     step1: {
       kicker: "STEP 1 · 領取兌換碼",
-      title: "領取本輪輪替兌換碼",
+      title: "領取本輪兌換碼",
       refresh: "重新整理",
       refreshTitle: "重新整理最新輪替碼",
       rotatingNow: "目前輪替發放中",
@@ -111,7 +111,7 @@ export const TRANSLATIONS = {
       remainingPrefix: "剩餘",
       remainingSuffix: "名額",
       emptyTitle: "目前架上暫無可用兌換碼",
-      emptyDesc: "歡迎在下方「STEP 2」成為第一位回填兌換碼的接力夥伴！",
+      emptyDesc: "歡迎在下方「STEP 2」成為回填兌換碼的接力夥伴！",
       claimBtn: "複製並領取這組碼",
       processing: "處理中...",
       reportFull: "這組額滿了",
