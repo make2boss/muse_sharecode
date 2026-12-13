@@ -114,14 +114,14 @@ export const TRANSLATIONS = {
       emptyDesc: "歡迎在下方「STEP 2」成為回填兌換碼的接力夥伴！",
       claimBtn: "複製並領取這組碼",
       processing: "處理中...",
-      reportFull: "這組額滿了",
-      reportInvalid: "這組失效了",
+      reportInvalidOrFull: "這組無效／已額滿，換下一組",
       countdownTitle: "你的 48 小時兌換倒數計時器",
       clearTimerAria: "關閉倒數紀錄",
       clearTimerTitle: "清除本機倒數紀錄",
       claimedLabel: "已領取兌換碼",
       copyAgain: "再複製",
       copied: "已複製",
+      reportClaimedInvalid: "這組不能用？回報換下一組",
       expiredMsg: "已超過 48 小時建議兌換期限，建議重新領取一組新碼",
       timeLeftLabel: "剩餘兌換時間",
       goMuseBtn: "前往 muse.ai/join",
@@ -213,9 +213,44 @@ export const TRANSLATIONS = {
       claimFail: "領取失敗，已更新為下一組可用兌換碼",
       claimError: "領取請求失敗，請稍後再試",
       reportFail: "回報異常失敗，請稍後再試",
-      reportSuccess: (code: string, reason: "FULL" | "INVALID") =>
-        `已回報兌換碼 ${code}（${reason === "FULL" ? "額滿" : "失效"}），已立即切換為下一組可用兌換碼。`,
+      reportSuccess: (code: string, _reason: "FULL" | "INVALID") =>
+        `已回報兌換碼 ${code} 無效／額滿，已切換為下一組可用兌換碼（累計回報 2 次將自動下架）。`,
       reportError: "回報失敗，請稍後再試",
+    },
+    tour: {
+      badge: "新手導覽",
+      closeAria: "關閉功能導覽",
+      skip: "略過導覽",
+      prev: "上一步",
+      next: "下一步",
+      finish: "開始領碼！",
+      steps: [
+        {
+          title: "STEP 1 · 一鍵複製並領取兌換碼",
+          description:
+            "點擊「複製並領取這組碼」會自動複製 6 碼並啟動 48 小時倒數計時器，採公平輪替發放，免註冊就能領。",
+        },
+        {
+          title: "遇到失效或額滿，請務必回來回報！",
+          description:
+            "去 Muse 輸入後若發現這組無效或已滿 30 人，請點「這組無效／已額滿，換下一組」幫忙回報！系統會立刻幫你換碼，同一組累計被回報 2 次就會自動下架。",
+        },
+        {
+          title: "48 小時內前往 Muse 完成兌換",
+          description:
+            "領碼後點擊「前往 Muse」登入 muse.ai/join 並輸入兌換碼，加入後 48 小時內完成兌換，雙方各得 10 億枚代幣。",
+        },
+        {
+          title: "STEP 2 · 回填你的新碼接力下去",
+          description:
+            "兌換成功後，記得把自己的 6 碼兌換碼填回 STEP 2，勾選「已從本站領碼」還可享首次優先發放與專屬分享卡！",
+        },
+        {
+          title: "查看兌換碼佇列區即時狀態",
+          description:
+            "展開「兌換碼佇列區」可以隨時查看目前架上共有幾組輪替中、剩餘名額與預估等待時間。",
+        },
+      ],
     },
     footer: {
       note: "免註冊公平輪替 · 僅於本機保存你的 48 小時兌換倒數紀錄",
@@ -277,14 +312,14 @@ export const TRANSLATIONS = {
         "Be the first contributor to submit a code in STEP 2 below!",
       claimBtn: "Copy & Claim This Code",
       processing: "Processing...",
-      reportFull: "Code is Full",
-      reportInvalid: "Code is Invalid",
+      reportInvalidOrFull: "Invalid or Full — Switch Code",
       countdownTitle: "Your 48-Hour Redemption Timer",
       clearTimerAria: "Dismiss countdown",
       clearTimerTitle: "Clear local countdown record",
       claimedLabel: "Claimed code",
       copyAgain: "Copy again",
       copied: "Copied",
+      reportClaimedInvalid: "Not working? Report & switch",
       expiredMsg:
         "Over 48 hours since claiming — we recommend claiming a fresh code.",
       timeLeftLabel: "Time remaining",
@@ -379,9 +414,44 @@ export const TRANSLATIONS = {
       claimFail: "Claim failed. Switched to the next available code.",
       claimError: "Claim request failed. Please try again.",
       reportFail: "Report failed. Please try again.",
-      reportSuccess: (code: string, reason: "FULL" | "INVALID") =>
-        `Reported ${code} as ${reason === "FULL" ? "Full" : "Invalid"}. Switched to the next available code.`,
+      reportSuccess: (code: string, _reason: "FULL" | "INVALID") =>
+        `Reported ${code} as invalid or full and switched to the next available code (auto-removed after 2 reports).`,
       reportError: "Report request failed. Please try again.",
+    },
+    tour: {
+      badge: "QUICK TOUR",
+      closeAria: "Close feature tour",
+      skip: "Skip tour",
+      prev: "Back",
+      next: "Next",
+      finish: "Start Claiming!",
+      steps: [
+        {
+          title: "STEP 1 · Copy & Claim a Code",
+          description:
+            "Click \"Copy & Claim This Code\" to copy a 6-character code and start your 48-hour timer. Fair Round-Robin rotation with no sign-up needed.",
+        },
+        {
+          title: "Always Report Invalid or Full Codes!",
+          description:
+            "If a code fails or hits its 30-user limit on Muse, please come back and click \"Invalid or Full — Switch Code\". You'll get a fresh code right away, and any code reported twice is automatically removed.",
+        },
+        {
+          title: "Redeem on Muse Within 48 Hours",
+          description:
+            "Click \"Join Muse\" to sign in at muse.ai/join and redeem within 48 hours so both sides earn 1 Billion tokens.",
+        },
+        {
+          title: "STEP 2 · Pass the Baton Forward",
+          description:
+            "After redeeming, come back to STEP 2 and submit your own 6-character code! Check the priority box to get first-turn placement and a share card.",
+        },
+        {
+          title: "Check the Live Rotation Queue",
+          description:
+            "Expand the \"Live Queue\" anytime to see how many active codes are available, remaining slots, and estimated wait times.",
+        },
+      ],
     },
     footer: {
       note: "No login required · LocalStorage only saves your 48h countdown timer",

@@ -5,7 +5,6 @@ import {
   Clock,
   Copy,
   ExternalLink,
-  Flag,
   RefreshCw,
   Send,
   X,
@@ -180,26 +179,18 @@ export function StepOneClaim({
           <span>{actionLoading ? t.processing : t.claimBtn}</span>
         </button>
 
-        {/* 異常回報按鈕 */}
+        {/* 異常回報按鈕（合併額滿／失效，回報兩次即自動下架） */}
         {currentCode && (
-          <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+          <div className="mt-3.5 flex items-center justify-center">
             <button
               type="button"
-              onClick={() => onReport(currentCode.code, "FULL")}
-              disabled={actionLoading}
-              className="clay-btn clay-btn-butter min-h-[42px] inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs sm:text-sm whitespace-nowrap"
-            >
-              <Flag className="w-3.5 h-3.5 shrink-0" />
-              <span>{t.reportFull}</span>
-            </button>
-            <button
-              type="button"
+              data-tour="report-btn"
               onClick={() => onReport(currentCode.code, "INVALID")}
               disabled={actionLoading}
-              className="clay-btn clay-btn-blush min-h-[42px] inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs sm:text-sm whitespace-nowrap"
+              className="clay-btn clay-btn-blush min-h-[42px] inline-flex items-center justify-center gap-1.5 px-5 py-2 text-xs sm:text-sm whitespace-nowrap"
             >
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-              <span>{t.reportInvalid}</span>
+              <span>{t.reportInvalidOrFull}</span>
             </button>
           </div>
         )}
@@ -291,15 +282,26 @@ export function StepOneClaim({
               </div>
             </div>
 
-            <a
-              href={MUSE_JOIN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="clay-btn clay-btn-cocoa min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm whitespace-nowrap shrink-0"
-            >
-              <span>{t.goMuseBtn}</span>
-              <ExternalLink className="w-4 h-4 shrink-0" />
-            </a>
+            <div className="flex flex-col gap-2 shrink-0">
+              <a
+                href={MUSE_JOIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="clay-btn clay-btn-cocoa min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm whitespace-nowrap"
+              >
+                <span>{t.goMuseBtn}</span>
+                <ExternalLink className="w-4 h-4 shrink-0" />
+              </a>
+              <button
+                type="button"
+                onClick={() => onReport(claimedRecord.code, "INVALID")}
+                disabled={actionLoading}
+                className="clay-btn clay-btn-blush min-h-[36px] inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 text-xs whitespace-nowrap"
+              >
+                <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                <span>{t.reportClaimedInvalid}</span>
+              </button>
+            </div>
           </div>
 
           <div className="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-[#FFF6FA] border-[1.5px] border-[#F8DCE9] px-4 py-3">

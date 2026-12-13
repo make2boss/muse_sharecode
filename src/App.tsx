@@ -4,6 +4,10 @@ import { AnimatedHeroMascot } from "./components/AnimatedHeroMascot";
 import { MascotFaceIcon, MuseMLogo } from "./components/BrandMark";
 import { CountriesCard } from "./components/CountriesCard";
 import { GuideAndFaq } from "./components/GuideAndFaq";
+import {
+  ONBOARDING_TOUR_STORAGE_KEY,
+  OnboardingTour,
+} from "./components/OnboardingTour";
 import { QueueSection } from "./components/QueueSection";
 import { StatsGrid } from "./components/StatsGrid";
 import { StepOneClaim } from "./components/StepOneClaim";
@@ -106,8 +110,33 @@ export default function App() {
     type: "success" | "info" | "error";
     text: string;
   } | null>(null);
+  const [showTour, setShowTour] = useState(false);
 
   const t = TRANSLATIONS[lang];
+
+  // 首次造訪自動顯示功能導覽（僅出現一次，完成或略過後不再打擾）
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem(ONBOARDING_TOUR_STORAGE_KEY) === "1") {
+        return;
+      }
+    } catch {
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setShowTour(true);
+    }, 450);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  const handleCloseTour = useCallback(() => {
+    setShowTour(false);
+    try {
+      window.localStorage.setItem(ONBOARDING_TOUR_STORAGE_KEY, "1");
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
 
   // 同步網頁語系屬性與瀏覽器分頁標題
   useEffect(() => {
@@ -271,6 +300,11 @@ export default function App() {
         return;
       }
 
+      if (claimedRecord?.code === code) {
+        clearClaimedRecord();
+        setClaimedRecord(null);
+      }
+
       setClaimFeedback({
         type: "info",
         text: data.message || t.feedback.reportSuccess(code, reason),
@@ -370,6 +404,7 @@ export default function App() {
               href={MUSE_JOIN_URL}
               target="_blank"
               rel="noopener noreferrer"
+              data-tour="join-muse"
               className="clay-btn clay-btn-mint inline-flex items-center gap-1 px-3 sm:px-3.5 py-2 text-xs sm:text-sm whitespace-nowrap shrink-0"
             >
               <span>{t.nav.joinMuse}</span>
@@ -507,6 +542,8 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      <OnboardingTour lang={lang} open={showTour} onClose={handleCloseTour} />
     </div>
   );
 }
