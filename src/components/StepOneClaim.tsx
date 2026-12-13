@@ -14,6 +14,7 @@ import { MUSE_JOIN_URL } from "../config";
 import { TRANSLATIONS } from "../i18n";
 import type { ClaimedRecord, InviteCodeItem, Lang, ReportReason } from "../types";
 import { copyTextToClipboard, formatCountdown } from "../utils/format";
+import { playCuteClaimSound } from "../utils/sound";
 import { getRemainingCountdownMs } from "../utils/storage";
 import { MascotImage } from "./BrandMark";
 
@@ -167,7 +168,11 @@ export function StepOneClaim({
       <div className="mt-5">
         <button
           type="button"
-          onClick={() => currentCode && onClaim(currentCode.code)}
+          onClick={() => {
+            if (!currentCode) return;
+            playCuteClaimSound();
+            void onClaim(currentCode.code);
+          }}
           disabled={!currentCode || actionLoading || loading}
           className="clay-btn clay-btn-primary w-full min-h-[52px] inline-flex items-center justify-center gap-2 px-6 py-3.5 text-base whitespace-nowrap"
         >

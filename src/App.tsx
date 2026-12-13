@@ -113,7 +113,6 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang === "en" ? "en" : "zh-Hant";
     document.title = t.pageTitle;
-    saveLangPreference(lang);
   }, [lang, t.pageTitle]);
 
   const loadStatus = useCallback(async () => {
@@ -190,7 +189,11 @@ export default function App() {
 
   const handleToggleLang = () => {
     setClaimFeedback(null);
-    setLang((prev) => (prev === "zh" ? "en" : "zh"));
+    setLang((prev) => {
+      const next = prev === "zh" ? "en" : "zh";
+      saveLangPreference(next);
+      return next;
+    });
   };
 
   const handleClaim = async (code: string) => {

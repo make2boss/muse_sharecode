@@ -3,7 +3,39 @@ import type { Lang } from "./types";
 const LANG_STORAGE_KEY = "muse_relay_lang_v1";
 
 /**
- * 讀取初始語系：支援網址 ?lang=en / ?lang=zh，其次讀取使用者上次切換偏好，預設繁體中文
+ * 偵測瀏覽器／作業系統主要語系：
+ * - 中文（包含繁體台灣、香港澳門、簡體等所有 zh / yue / cmn 語系）顯示中文
+ * - 英文與其他非中文語系一律顯示英文
+ */
+export function detectSystemLang(): Lang {
+  try {
+    const primary = (
+      (Array.isArray(navigator.languages) && navigator.languages[0]) ||
+      navigator.language ||
+      ""
+    )
+      .trim()
+      .toLowerCase();
+
+    if (
+      primary === "zh" ||
+      primary.startsWith("zh-") ||
+      primary.startsWith("zh_") ||
+      primary === "yue" ||
+      primary.startsWith("yue-") ||
+      primary === "cmn" ||
+      primary.startsWith("cmn-")
+    ) {
+      return "zh";
+    }
+  } catch {
+    // ignore navigator errors
+  }
+  return "en";
+}
+
+/**
+ * 讀取初始語系：支援網址 ?lang=en / ?lang=zh，其次讀取使用者手動切換偏好，否則自動依系統語言決定
  */
 export function getInitialLang(): Lang {
   try {
@@ -19,7 +51,7 @@ export function getInitialLang(): Lang {
   } catch {
     // ignore storage errors
   }
-  return "zh";
+  return detectSystemLang();
 }
 
 export function saveLangPreference(lang: Lang): void {
