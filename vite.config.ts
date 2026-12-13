@@ -2,13 +2,58 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, type Plugin} from 'vite';
+
+function readAppVersion(): string {
+  try {
+    const pkgPath = path.resolve(__dirname, 'package.json');
+    const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf-8')) as {
+      version?: string;
+    };
+    if (typeof pkg.version === 'string' && pkg.version.trim()) {
+      const clean = pkg.version.trim();
+      return clean.startsWith('v') ? clean : `v${clean}`;
+    }
+  } catch {
+    // ignore read errors
+  }
+  return 'v0.0.0';
+}
+
+function versionManifestPlugin(buildId: string): Plugin {
+  return {
+    name: 'version-manifest',
+    configureServer(server) {
+      server.middlewares.use('/version.json', (_req, res) => {
+        const version = readAppVersion();
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+        res.end(JSON.stringify({version, buildId}));
+      });
+    },
+    generateBundle() {
+      const version = readAppVersion();
+      this.emitFile({
+        type: 'asset',
+        fileName: 'version.json',
+        source: JSON.stringify({version, buildId}),
+      });
+    },
+  };
+}
 
 export default defineConfig(() => {
+  const appVersion = readAppVersion();
+  const buildId = `${appVersion}-${Date.now()}`;
+
   return {
+    define: {
+      __APP_BUILD_ID__: JSON.stringify(buildId),
+    },
     plugins: [
       react(),
       tailwindcss(),
+      versionManifestPlugin(buildId),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

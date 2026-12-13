@@ -3,6 +3,7 @@ import { ChevronDown, ChevronUp, Globe2, MapPin } from "lucide-react";
 import { TRANSLATIONS } from "../i18n";
 import type { CountryVisitItem, Lang } from "../types";
 import { countryCodeToFlag, getCountryDisplayName } from "../utils/country";
+import { MascotImage } from "./BrandMark";
 
 interface CountriesCardProps {
   lang: Lang;
@@ -61,15 +62,21 @@ export function CountriesCard({
       className="clay-card px-4 py-4 sm:px-6 sm:py-5"
     >
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#EAF5FF] to-[#E6FAF3] border border-white shadow-[0_6px_14px_-6px_rgba(90,169,255,0.45),inset_0_2px_3px_rgba(255,255,255,0.95)] flex items-center justify-center shrink-0">
-            <Globe2 className="w-4 h-4 text-[#2C7FD9]" />
-          </div>
+        <div className="flex items-center gap-3 min-w-0">
+          <MascotImage
+            src="/assets/aistudio/mascot_expedia_cutout.png"
+            alt={t.kicker}
+            transparentBg
+            className="w-14 h-14 sm:w-16 sm:h-16 shrink-0 drop-shadow-[0_6px_12px_rgba(133,98,138,0.16)]"
+          />
           <div className="min-w-0">
-            <p className="text-[11px] font-extrabold tracking-wider text-[#2C7FD9] uppercase">
-              {t.kicker}
-            </p>
-            <h2 className="text-sm sm:text-base font-extrabold text-[#352B42] leading-snug">
+            <div className="flex items-center gap-1.5">
+              <Globe2 className="w-3.5 h-3.5 text-[#2C7FD9] shrink-0" />
+              <p className="text-[11px] font-extrabold tracking-wider text-[#2C7FD9] uppercase">
+                {t.kicker}
+              </p>
+            </div>
+            <h2 className="mt-0.5 text-sm sm:text-base font-extrabold text-[#352B42] leading-snug">
               {loading && displayList.length === 0
                 ? t.titleEmpty
                 : displayList.length > 0

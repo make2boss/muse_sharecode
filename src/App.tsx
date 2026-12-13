@@ -40,6 +40,7 @@ import {
   loadClaimedRecord,
   saveClaimedRecord,
 } from "./utils/storage";
+import { initAutoVersionUpdate } from "./utils/versionCheck";
 
 const INITIAL_STATS: RelayStats = {
   totalClaimed: 0,
@@ -151,6 +152,11 @@ export default function App() {
   useEffect(() => {
     void loadStatus();
   }, [loadStatus]);
+
+  // 自動偵測網站版本更新，若發現已部署新版則自動強制重整至最新狀態
+  useEffect(() => {
+    return initAutoVersionUpdate();
+  }, []);
 
   // 混合式偵測訪客所在國家（IP API + 時區備援），每個瀏覽工作階段記錄 1 次全球足跡
   useEffect(() => {

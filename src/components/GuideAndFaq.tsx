@@ -80,14 +80,22 @@ export function GuideAndFaq({ lang, faqs }: GuideAndFaqProps) {
 
       {/* 常見問題（規則與兌換 FAQ：從 Google 試算表 FAQ 工作表同步中英文欄位） */}
       <div id="faq" className="clay-card p-5 sm:p-7 scroll-mt-20">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <p className="text-xs font-bold tracking-wider text-[#E0527B]">
-              {t.faqKicker}
-            </p>
-            <h2 className="mt-1 text-lg sm:text-xl font-extrabold text-[#352B42]">
-              {t.faqTitle}
-            </h2>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <MascotImage
+              src="/assets/aistudio/mascot_spotify_cutout.png"
+              alt={t.faqTitle}
+              transparentBg
+              className="w-12 h-16 sm:w-14 sm:h-20 shrink-0 drop-shadow-[0_6px_12px_rgba(133,98,138,0.16)]"
+            />
+            <div className="min-w-0">
+              <p className="text-xs font-bold tracking-wider text-[#E0527B]">
+                {t.faqKicker}
+              </p>
+              <h2 className="mt-1 text-lg sm:text-xl font-extrabold text-[#352B42]">
+                {t.faqTitle}
+              </h2>
+            </div>
           </div>
           <span className="text-xs font-medium text-[#706480]">
             {t.faqCount(faqs.length)}

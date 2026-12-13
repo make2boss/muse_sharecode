@@ -3,6 +3,7 @@ import { ChevronDown, Eye, EyeOff } from "lucide-react";
 import { TRANSLATIONS } from "../i18n";
 import type { InviteCodeItem, Lang } from "../types";
 import { formatEstimatedWait, maskInviteCode } from "../utils/format";
+import { MascotImage } from "./BrandMark";
 
 interface QueueSectionProps {
   lang: Lang;
@@ -23,18 +24,26 @@ export function QueueSection({
 
   return (
     <section id="queue" className="clay-card overflow-hidden scroll-mt-20">
-      <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-7 sm:py-5">
-        <div className="min-w-0">
-          <p className="text-xs font-bold tracking-wider text-[#6D4ED6]">
-            {t.kicker}
-          </p>
-          <h2 className="mt-0.5 text-base sm:text-lg font-extrabold text-[#352B42]">
-            {t.title}
-          </h2>
-          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-sm font-medium text-[#706480] tabular-nums">
-            <span>{t.summaryActive(queue.length)}</span>
-            <span aria-hidden="true">·</span>
-            <span>{t.summaryRemaining(totalRemaining)}</span>
+      <div className="flex items-center justify-between gap-3 sm:gap-4 px-5 py-4 sm:px-7 sm:py-5">
+        <div className="flex items-center gap-3 min-w-0">
+          <MascotImage
+            src="/assets/aistudio/mascot_instacart_cutout.png"
+            alt={t.title}
+            transparentBg
+            className="w-12 h-14 sm:w-14 sm:h-16 shrink-0 drop-shadow-[0_6px_12px_rgba(133,98,138,0.16)]"
+          />
+          <div className="min-w-0">
+            <p className="text-xs font-bold tracking-wider text-[#6D4ED6]">
+              {t.kicker}
+            </p>
+            <h2 className="mt-0.5 text-base sm:text-lg font-extrabold text-[#352B42]">
+              {t.title}
+            </h2>
+            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-sm font-medium text-[#706480] tabular-nums">
+              <span>{t.summaryActive(queue.length)}</span>
+              <span aria-hidden="true">·</span>
+              <span>{t.summaryRemaining(totalRemaining)}</span>
+            </div>
           </div>
         </div>
 

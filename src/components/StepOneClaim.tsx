@@ -15,6 +15,7 @@ import { TRANSLATIONS } from "../i18n";
 import type { ClaimedRecord, InviteCodeItem, Lang, ReportReason } from "../types";
 import { copyTextToClipboard, formatCountdown } from "../utils/format";
 import { getRemainingCountdownMs } from "../utils/storage";
+import { MascotImage } from "./BrandMark";
 
 interface StepOneClaimProps {
   lang: Lang;
@@ -82,13 +83,21 @@ export function StepOneClaim({
   return (
     <section id="claim" className="clay-card p-5 sm:p-7 scroll-mt-20">
       <div className="flex items-center justify-between gap-3">
-        <div>
-          <p className="text-xs font-bold tracking-wider text-[#E0527B]">
-            {t.kicker}
-          </p>
-          <h2 className="mt-1 text-lg sm:text-xl font-extrabold text-[#352B42]">
-            {t.title}
-          </h2>
+        <div className="flex items-center gap-3 min-w-0">
+          <MascotImage
+            src="/assets/aistudio/mascot_paypal_cutout.png"
+            alt={t.title}
+            transparentBg
+            className="w-10 h-16 sm:w-12 sm:h-20 shrink-0 drop-shadow-[0_6px_12px_rgba(133,98,138,0.16)]"
+          />
+          <div className="min-w-0">
+            <p className="text-xs font-bold tracking-wider text-[#E0527B]">
+              {t.kicker}
+            </p>
+            <h2 className="mt-1 text-lg sm:text-xl font-extrabold text-[#352B42]">
+              {t.title}
+            </h2>
+          </div>
         </div>
 
         <button
