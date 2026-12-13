@@ -68,12 +68,18 @@ interface MascotAvatarProps {
   src: string;
   alt: string;
   className?: string;
+  transparentBg?: boolean;
 }
 
 /**
  * 使用者上傳之吉祥物圖片元件（內建載入失敗自動降級至內嵌 SVG，確保零破圖）
  */
-export function MascotImage({ src, alt, className = "w-14 h-14" }: MascotAvatarProps) {
+export function MascotImage({
+  src,
+  alt,
+  className = "w-14 h-14",
+  transparentBg = false,
+}: MascotAvatarProps) {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
@@ -93,7 +99,7 @@ export function MascotImage({ src, alt, className = "w-14 h-14" }: MascotAvatarP
       alt={alt}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
-      className={`object-cover bg-white ${className}`}
+      className={`${transparentBg ? "object-contain bg-transparent" : "object-cover bg-white"} ${className}`}
     />
   );
 }

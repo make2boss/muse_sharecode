@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { AlertCircle, Check, Copy, Send, Share2 } from "lucide-react";
 import { TRANSLATIONS } from "../i18n";
 import type { Lang } from "../types";
@@ -26,6 +26,14 @@ export function StepTwoSubmit({ lang, onSubmitCode }: StepTwoSubmitProps) {
   const [copiedShare, setCopiedShare] = useState(false);
 
   const isRemainingRequired = code.trim().length > 0;
+
+  useEffect(() => {
+    if (!formSuccess) return;
+    const timer = window.setTimeout(() => {
+      setFormSuccess(null);
+    }, 5000);
+    return () => window.clearTimeout(timer);
+  }, [formSuccess]);
 
   const handleCodeChange = (raw: string) => {
     const cleaned = raw
@@ -241,11 +249,12 @@ export function StepTwoSubmit({ lang, onSubmitCode }: StepTwoSubmitProps) {
             </div>
 
             <div className="mt-4 flex flex-col sm:flex-row items-center sm:items-start gap-5">
-              <div className="p-2 rounded-3xl bg-white border-[1.5px] border-[#F6D7E5] shadow-[0_8px_20px_-6px_rgba(235,120,160,0.22)] shrink-0">
+              <div className="shrink-0 flex items-center justify-center p-1">
                 <MascotImage
-                  src="/assets/aistudio/Gemini_Generated_Image__5__711c56eb.jpeg"
+                  src="/assets/aistudio/mascot_share_cutout.png"
                   alt={t.shareMascotAlt}
-                  className="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl"
+                  transparentBg
+                  className="w-28 h-36 sm:w-32 sm:h-44 drop-shadow-[0_10px_18px_rgba(133,98,138,0.2)]"
                 />
               </div>
               <div className="flex-1 w-full">

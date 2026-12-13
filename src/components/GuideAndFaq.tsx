@@ -50,7 +50,10 @@ export function GuideAndFaq({ lang, faqs }: GuideAndFaqProps) {
                 key={step.number}
                 className={`rounded-3xl border-[1.5px] p-4 flex flex-col items-center text-center shadow-[inset_0_2px_5px_rgba(255,255,255,0.85)] ${visual.boxClass}`}
               >
-                <div className="p-1.5 rounded-3xl bg-white border border-white shadow-[0_8px_18px_-6px_rgba(120,90,130,0.16)]">
+                <div
+                  style={{ animationDelay: `${idx * 0.65}s` }}
+                  className="p-1.5 rounded-3xl bg-white border border-white shadow-[0_8px_18px_-6px_rgba(120,90,130,0.16)] mascot-idle"
+                >
                   <MascotImage
                     src={visual.image}
                     alt={step.alt}
