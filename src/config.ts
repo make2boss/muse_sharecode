@@ -6,13 +6,16 @@ export const GAS_API_URL =
   "https://script.google.com/macros/s/AKfycbx6ABGsG7yde5rUOFIXrM34ci5OLr6AbFV4eMDOQBbqbpMFap7VhVpyzh84xqoMZoxw/exec";
 
 /** 全站統一版本編號（與 package.json、gas/Code.gs 同步） */
-export const APP_VERSION = "v1.3.12";
+export const APP_VERSION = "v1.3.14";
 
 /** 全站顯示名稱 */
 export const SITE_NAME = "Muse 兌換碼大隊接力站";
 
 /** Muse 官方加入與兌換網址 */
 export const MUSE_JOIN_URL = "https://muse.ai/join";
+
+/** 站長 Instagram 連結 */
+export const IG_PROFILE_URL = "https://www.instagram.com/make2boss";
 
 /** 兌換有效期限（48 小時，毫秒） */
 export const REDEEM_WINDOW_MS = 48 * 60 * 60 * 1000;

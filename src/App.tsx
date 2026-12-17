@@ -12,7 +12,7 @@ import { QueueSection } from "./components/QueueSection";
 import { StatsGrid } from "./components/StatsGrid";
 import { StepOneClaim } from "./components/StepOneClaim";
 import { StepTwoSubmit } from "./components/StepTwoSubmit";
-import { APP_VERSION, MUSE_JOIN_URL } from "./config";
+import { APP_VERSION, IG_PROFILE_URL, MUSE_JOIN_URL } from "./config";
 import { getInitialLang, saveLangPreference, TRANSLATIONS } from "./i18n";
 import {
   claimInviteCode,
@@ -458,23 +458,41 @@ export default function App() {
               celebrateTrigger={mascotCelebrate}
             />
 
-            <div className="sm:text-left">
+            <div className="flex-1 min-w-0 sm:text-left">
               <p className="text-xs font-bold tracking-wider text-[#E0527B]">
                 {t.siteName}
               </p>
               <h1
-                className="mt-2 text-2xl sm:text-[2rem] font-extrabold tracking-tight text-[#352B42] leading-snug"
+                className="mt-2 text-2xl sm:text-[1.85rem] font-extrabold tracking-tight text-[#352B42] leading-snug"
                 style={{ textWrap: "balance" }}
               >
                 {t.hero.headline}
               </h1>
-              <p className="mt-3 text-sm sm:text-base text-[#665A75] leading-relaxed">
-                {t.hero.subtitlePrefix}
-                <strong className="font-extrabold text-[#E0527B]">
-                  {t.hero.subtitleHighlight}
-                </strong>
-                {t.hero.subtitleSuffix}
-              </p>
+              <div className="mt-3.5 flex flex-col sm:flex-row items-center gap-3.5 rounded-2xl bg-[#FFF6FA] border border-[#F8DCE9] p-3 sm:p-3.5">
+                <p className="flex-1 min-w-0 text-sm sm:text-[15px] text-[#665A75] leading-relaxed">
+                  {t.hero.subtitlePrefix}
+                  <strong className="font-extrabold text-[#E0527B]">
+                    {t.hero.subtitleHighlight}
+                  </strong>
+                  {t.hero.subtitleSuffix}
+                </p>
+                <a
+                  href={IG_PROFILE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram @make2boss"
+                  title="Instagram @make2boss"
+                  className="ig-qr-breathe shrink-0 block rounded-[14px] p-[2.5px] bg-gradient-to-tr from-[#FEDA75] via-[#D62976] to-[#4F5BD5] transition-transform duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D62976] focus-visible:ring-offset-2"
+                >
+                  <div className="rounded-[11.5px] bg-white p-1.5">
+                    <img
+                      src="/assets/aistudio/make2boss_qr_ig.png"
+                      alt="Instagram MAKE2BOSS QR Code"
+                      className="w-36 sm:w-[120px] h-auto block rounded-lg"
+                    />
+                  </div>
+                </a>
+              </div>
             </div>
           </div>
         </section>
